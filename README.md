@@ -2,13 +2,6 @@
 
 App personale (PWA) per trovare, filtrare e confrontare font: tutto il catalogo Google Fonts più i tuoi file.
 
-## Pubblicarla su GitHub Pages (una volta sola)
-
-1. Su github.com crea un nuovo repository, per esempio `glifo`. Può essere pubblico; su un piano gratuito Pages funziona solo con repository pubblici.
-2. Nel repository scegli **Add file → Upload files** e trascina *il contenuto* di questa cartella: `index.html`, `manifest.webmanifest`, `sw.js`, `.nojekyll` e le cartelle `css`, `js`, `data`, `icons`, `vendor`, `tools`. Da computer le cartelle si caricano trascinandole. Poi premi **Commit changes**.
-3. Vai in **Settings → Pages**. In *Build and deployment* scegli *Deploy from a branch*, branch `main`, cartella `/ (root)`, e salva.
-4. Dopo uno o due minuti l'app è online su `https://TUO-UTENTE.github.io/glifo/`.
-
 ## Installarla sul telefono Android
 
 Apri l'indirizzo in Chrome, poi menu ⋮ → **Aggiungi a schermata Home** (oppure **Installa app**). Da lì si apre a schermo intero come un'app.
