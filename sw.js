@@ -1,5 +1,5 @@
 /* Glifo service worker: app offline + cache dei font già visti */
-const V = 'glifo-v1';
+const V = 'glifo-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/analyze.js', 'vendor/opentype.min.js',
   'data/fonts.json', 'data/sig.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const FONTS = 'glifo-fonts';
