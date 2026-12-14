@@ -853,19 +853,20 @@ function renderLibrary() {
   <label class="toggle"><input type="checkbox" id="expFonts" checked> Includi i miei font nel file</label>
   <div class="btns"><button class="btn ghost" data-lib="export">${ic('down')}Esporta</button><button class="btn ghost" data-lib="import">${ic('up')}Importa</button></div>
   <h3>Aspetto</h3>
-  <div class="seg" role="group">${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}">${l}</button>`).join('')}</div>
+  <div class="seg" role="group">${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-th="${k}" aria-pressed="${theme === k}">${l}</button>`).join('')}</div>
   <p class="muted" style="margin-top:22px">Catalogo: ${nf(S.fonts.filter(F => F.src === 'g').length)} famiglie Google Fonts, analizzate a dicembre 2026. I font si scaricano da Google quando li guardi e restano disponibili anche offline.</p>`;
   customs.forEach(F => ensureFace(F));
 }
 $('#v-library').addEventListener('click', async e => {
-  const th = e.target.closest('[data-theme]');
-  if (th) { setTheme(th.dataset.theme); renderLibrary(); return; }
+  const th = e.target.closest('[data-th]');
+  if (th) { setTheme(th.dataset.th); renderLibrary(); return; }
   const b = e.target.closest('[data-lib]'); if (!b) return;
   const a = b.dataset.lib;
-  if (a === 'fav') { S.favOnly = true; S.setFilter = null; setView('explore'); compute(); }
-  if (a === 'col') { const n = b.dataset.n; S.setFilter = { label: n, keys: new Set(S.cols[n]) }; S.favOnly = false; setView('explore'); compute(); }
+  const clearSearch = () => { S.F = blankFilters(); persist('filters'); S.q = ''; $('#q').value = ''; };
+  if (a === 'fav') { clearSearch(); S.favOnly = true; S.setFilter = null; setView('explore'); compute(); }
+  if (a === 'col') { clearSearch(); const n = b.dataset.n; S.setFilter = { label: n, keys: new Set(S.cols[n]) }; S.favOnly = false; setView('explore'); compute(); }
   if (a === 'delcol') confirmDlg(`Eliminare la raccolta «${b.dataset.n}»? I font restano nel catalogo.`, () => { delete S.cols[b.dataset.n]; persist('cols'); renderLibrary(); });
-  if (a === 'apply') { const s = S.saved[+b.dataset.i]; S.F = Object.assign(blankFilters(), JSON.parse(JSON.stringify(s.filters))); S.q = s.q || ''; $('#q').value = S.q; persist('filters'); setView('explore'); compute(); }
+  if (a === 'apply') { const s = S.saved[+b.dataset.i]; S.F = Object.assign(blankFilters(), JSON.parse(JSON.stringify(s.filters))); S.q = s.q || ''; $('#q').value = S.q; S.setFilter = null; S.favOnly = false; persist('filters'); setView('explore'); compute(); }
   if (a === 'delsaved') { S.saved.splice(+b.dataset.i, 1); persist('saved'); renderLibrary(); }
   if (a === 'upload') $('#fontFile').click();
   if (a === 'open') pushOv('detail', b.dataset.k);
