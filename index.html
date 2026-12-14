@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glifo</title>
+<meta name="description" content="Trova, filtra e confronta font: Google Fonts e font personali, con filtri sui singoli caratteri.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script>try{const t=localStorage.getItem('glifo-theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M4 7h11M4 12h16M4 17h8"/><path d="m17 4 3 3-3 3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></symbol>
+  <symbol id="i-col" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="row">
+    <div class="brand">Glif<b>o</b></div>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca nome o designer" autocomplete="off" enterkeyhint="search"></label>
+    <button class="ibtn" id="openFilters" aria-label="Filtri"><svg class="i"><use href="#i-filter"/></svg><span class="badge hidden" id="fBadge"></span></button>
+  </div>
+  <div class="pvbar">
+    <input type="text" id="pvText" aria-label="Testo di anteprima" placeholder="Testo di anteprima">
+    <label class="size"><input type="range" id="pvSize" min="16" max="96" value="34" aria-label="Dimensione"></label>
+  </div>
+  <div class="presets" id="presets"></div>
+</header>
+
+<main>
+  <section id="v-explore">
+    <div class="actives" id="actives"></div>
+    <div id="banners"></div>
+    <div class="reshead"><span><strong id="count">…</strong> font</span>
+      <select id="sort" aria-label="Ordina">
+        <option value="name">Nome A–Z</option>
+        <option value="new">Più recenti</option>
+        <option value="styles">Più stili</option>
+        <option value="glyphs">Più glifi</option>
+        <option value="sim" disabled>Somiglianza</option>
+      </select>
+    </div>
+    <div class="list" id="list"><div class="loading">Carico il catalogo…</div></div>
+    <div class="more" id="more"></div>
+  </section>
+  <section id="v-compare" class="view hidden"></section>
+  <section id="v-library" class="view hidden"></section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="explore" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Esplora</button>
+  <button data-v="compare"><svg class="i"><use href="#i-cmp"/></svg>Confronta<span class="badge hidden" id="cBadge"></span></button>
+  <button data-v="library"><svg class="i"><use href="#i-folder"/></svg>Raccolte</button>
+</nav>
+
+<div class="ov hidden" id="filters" role="dialog" aria-label="Filtri">
+  <div class="ovh">
+    <button class="ibtn" data-close aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Filtri</h2>
+    <button class="btn sm ghost" id="fSave">Salva ricerca</button>
+    <button class="btn sm ghost" id="fReset">Azzera</button>
+  </div>
+  <div class="ovb" id="fBody"></div>
+  <div class="ovf"><button class="btn acc" data-close id="fShow">Mostra i font</button></div>
+</div>
+
+<div class="ov hidden" id="detail" role="dialog" aria-label="Dettaglio font"></div>
+
+<dialog id="dlg"></dialog>
+<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" multiple hidden>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script src="js/analyze.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
